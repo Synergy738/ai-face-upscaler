@@ -1,0 +1,49 @@
+# ============================================================================
+# .cursorrules — AI Face Upscaler
+# Enforced code standards for all contributors and AI assistants
+# ============================================================================
+
+## Project Context
+This is a portfolio-grade AI face upscaling project. Code quality matters as much
+as functionality. Every file, function, and component should be clean, documented,
+and production-ready.
+
+## Python Standards (model/ and api/ directories)
+- Use Python 3.10+ syntax
+- Type hints are MANDATORY on all function signatures (parameters + return types)
+- Every class must have a docstring explaining its purpose
+- Every public function must have a docstring with Args/Returns sections
+- Use pathlib for file paths, never string concatenation
+- Follow PEP 8 naming conventions (snake_case for functions/variables, PascalCase for classes)
+- Never use print() for logging — use Python's logging module
+- Never commit API keys, secrets, or .env values
+- Model checkpoints (.pth, .pt, .ckpt, .onnx) must NEVER be committed to Git
+- Use Hugging Face Hub or Google Drive for model storage
+
+## TypeScript Standards (web/ directory)
+- Strict mode enabled — no `any` types allowed
+- Use named exports, not default exports
+- All components must be typed with explicit Props interfaces
+- All async operations must handle loading + error states
+- Use Tailwind CSS utility classes for styling
+- Components must be modular and reusable
+- Prefer server components unless client interactivity is required (Next.js App Router)
+- Use `"use client"` directive only when necessary
+
+## File Standards (all files)
+- Every file must begin with a comment block explaining its purpose
+- Use consistent formatting (Prettier for TS, Black for Python)
+- Keep files focused — one primary responsibility per file
+- Use meaningful variable and function names (no single-letter names except loop indices)
+
+## Git Standards
+- Write descriptive commit messages in conventional commit format
+- Never force push to main
+- Keep commits atomic — one logical change per commit
+
+## Architecture Principles
+- ML pipeline: PyTorch → ONNX export → ONNX Runtime inference
+- Backend: FastAPI with async endpoints
+- Frontend: Next.js 14 App Router with TypeScript
+- Keep ML code (model/) separate from serving code (api/)
+- Keep training notebooks (notebooks/) separate from production code

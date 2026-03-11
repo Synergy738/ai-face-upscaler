@@ -1,0 +1,92 @@
+# ============================================================================
+# .gitignore — AI Face Upscaler
+# Covers: Python, Node.js, ML checkpoints, environment files
+# ============================================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+.eggs/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# ---------- ML / Model Checkpoints ----------
+# NEVER commit model weights — use Hugging Face Hub
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.pb
+*.tflite
+*.safetensors
+checkpoints/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+
+# Dataset files (too large for git)
+data/
+*.tar
+*.tar.gz
+*.zip
+
+# ---------- Node.js ----------
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# ---------- Environment / Secrets ----------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- Docker ----------
+docker-compose.override.yml
+
+# ---------- Misc ----------
+*.log
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
